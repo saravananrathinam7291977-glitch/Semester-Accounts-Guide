@@ -1,0 +1,1013 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>P23MBA101 · Accounting for Decision Making — Study Guide</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'SF Pro Display', 'SF Pro Text', 'Segoe UI', 'Roboto', 'sans-serif'],
+          },
+          colors: {
+            apple: {
+              bg: '#F5F5F7',
+              darkBg: '#000000',
+              card: '#FFFFFF',
+              darkCard: '#1C1C1E',
+              blue: '#0071E3',
+              blueHover: '#0077ED',
+              green: '#34C759',
+              orange: '#FF9500',
+              red: '#FF3B30',
+              purple: '#AF52DE',
+              teal: '#5AC8FA',
+              gray: '#86868B',
+              border: 'rgba(0,0,0,0.08)',
+              darkBorder: 'rgba(255,255,255,0.12)',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* Apple HIG Aesthetics & Frosted Glass */
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", sans-serif;
+      background-color: #F5F5F7;
+      color: #1D1D1F;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+    .dark body {
+      background-color: #000000;
+      color: #F5F5F7;
+    }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+    .glass-nav {
+      background: rgba(255, 255, 255, 0.78);
+      backdrop-filter: saturate(180%) blur(20px);
+      -webkit-backdrop-filter: saturate(180%) blur(20px);
+      border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+    }
+    .dark .glass-nav {
+      background: rgba(28, 28, 30, 0.78);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+    .apple-card {
+      background: #FFFFFF;
+      border: 1px solid rgba(0, 0, 0, 0.07);
+      border-radius: 20px;
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.03), 0 1px 2px rgba(0, 0, 0, 0.02);
+      transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.2s ease;
+    }
+    .apple-card:hover {
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06), 0 2px 4px rgba(0, 0, 0, 0.03);
+    }
+    .dark .apple-card {
+      background: #1C1C1E;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+    }
+    .segmented-control {
+      background: rgba(118, 118, 128, 0.12);
+      border-radius: 12px;
+      padding: 3px;
+    }
+    .dark .segmented-control {
+      background: rgba(118, 118, 128, 0.28);
+    }
+    .tab-btn {
+      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .tab-btn.active {
+      background: #FFFFFF;
+      color: #1D1D1F;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.12);
+    }
+    .dark .tab-btn.active {
+      background: #3A3A3C;
+      color: #FFFFFF;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.4);
+    }
+    /* Hide scrollbar for segmented tabs on mobile */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* Accordion animation */
+    .accordion-content {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .accordion-item.open .accordion-content {
+      grid-template-rows: 1fr;
+    }
+    .accordion-inner {
+      overflow: hidden;
+    }
+    .accordion-item.open .chevron {
+      transform: rotate(180deg);
+    }
+    .chevron {
+      transition: transform 0.25s ease;
+    }
+
+    /* Range slider Apple style */
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(0, 113, 227, 0.2);
+      outline: none;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: #0071E3;
+      cursor: pointer;
+      box-shadow: 0 2px 6px rgba(0, 113, 227, 0.4);
+      border: 2px solid #FFFFFF;
+    }
+
+    /* Print Styles */
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #FFFFFF !important; color: #000000 !important; }
+      .apple-card {
+        box-shadow: none !important;
+        border: 1px solid #D1D1D6 !important;
+        break-inside: avoid;
+      }
+      .accordion-content {
+        grid-template-rows: 1fr !important;
+      }
+      .tab-panel {
+        display: block !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Sticky Translucent Top Navigation Bar -->
+  <header class="glass-nav sticky top-0 z-50 no-print">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Top Row: Brand, Search, Actions -->
+      <div class="flex items-center justify-between h-16 gap-3">
+        <!-- Brand -->
+        <div class="flex items-center gap-2.5 shrink-0 cursor-pointer" onclick="switchTab('overview')">
+          <div class="w-8 h-8 rounded-xl bg-[#0071E3] text-white flex items-center justify-center font-bold text-sm shadow-sm">
+            A
+          </div>
+          <div class="hidden sm:block leading-tight">
+            <div class="text-sm font-semibold tracking-tight">P23MBA101</div>
+            <div class="text-[11px] text-[#86868B] font-medium">Accounting Study Guide</div>
+          </div>
+        </div>
+
+        <!-- Search Bar -->
+        <div class="flex-1 max-w-md relative">
+          <svg class="w-4 h-4 text-[#86868B] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11A6 6 0 115 11a6 6 0 0112 0z"/>
+          </svg>
+          <input id="globalSearch" type="text" placeholder="Search questions, formulas, GAAP, ratios..."
+            class="w-full pl-9 pr-8 py-1.5 text-sm rounded-xl bg-black/5 dark:bg-white/10 border border-transparent focus:border-[#0071E3] focus:bg-white dark:focus:bg-[#2C2C2E] outline-none transition placeholder:text-[#86868B]" />
+          <button id="clearSearch" onclick="clearSearchInput()" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-[#86868B] hover:text-black dark:hover:text-white text-xs font-bold">✕</button>
+        </div>
+
+        <!-- Actions: Print & Theme Toggle -->
+        <div class="flex items-center gap-2 shrink-0">
+          <button onclick="window.print()" title="Print / Export PDF"
+            class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-black/5 dark:bg-white/10 hover:bg-black/10 dark:hover:bg-white/15 transition">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 9V2h12v7M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2M6 14h12v8H6v-8z"/>
+            </svg>
+            Export PDF
+          </button>
+          <button onclick="toggleDarkMode()" title="Toggle Light/Dark Mode"
+            class="p-2 rounded-xl bg-black/5 dark:bg-white/10 hover:bg-black/10 dark:hover:bg-white/15 transition" aria-label="Toggle Theme">
+            <svg id="sunIcon" class="w-4 h-4 hidden dark:block text-yellow-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/>
+            </svg>
+            <svg id="moonIcon" class="w-4 h-4 block dark:hidden text-[#1D1D1F]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Bottom Row: Segmented Tabs -->
+      <div class="pb-3 overflow-x-auto no-scrollbar">
+        <div class="segmented-control inline-flex items-center gap-1 min-w-max">
+          <button class="tab-btn active px-3.5 py-1.5 rounded-[9px] text-xs sm:text-sm font-medium" data-tab="overview" onclick="switchTab('overview')">Overview & Formulas</button>
+          <button class="tab-btn px-3.5 py-1.5 rounded-[9px] text-xs sm:text-sm font-medium text-[#86868B]" data-tab="theories" onclick="switchTab('theories')">Theories & Diagrams</button>
+          <button class="tab-btn px-3.5 py-1.5 rounded-[9px] text-xs sm:text-sm font-medium text-[#86868B]" data-tab="y2023" onclick="switchTab('y2023')">2023 Paper</button>
+          <button class="tab-btn px-3.5 py-1.5 rounded-[9px] text-xs sm:text-sm font-medium text-[#86868B]" data-tab="y2024" onclick="switchTab('y2024')">2024 Paper</button>
+          <button class="tab-btn px-3.5 py-1.5 rounded-[9px] text-xs sm:text-sm font-medium text-[#86868B]" data-tab="y2025" onclick="switchTab('y2025')">2025 Paper</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-10">
+
+    <!-- ==================== TAB 1: OVERVIEW & FORMULAS ==================== -->
+    <section id="tab-overview" class="tab-panel space-y-10">
+      <!-- Hero Banner -->
+      <div class="apple-card p-6 sm:p-10 relative overflow-hidden bg-gradient-to-br from-white via-white to-[#F0F7FF] dark:from-[#1C1C1E] dark:via-[#1C1C1E] dark:to-[#0A192F]">
+        <div class="max-w-3xl space-y-4">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#34C759]/15 text-[#1D8338] dark:text-[#34C759] text-xs font-semibold">
+            <span class="w-2 h-2 rounded-full bg-[#34C759]"></span>
+            Semester End Exam · 29.12.2026
+          </div>
+          <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight">
+            P23MBA101 · Accounting for Decision Making
+          </h1>
+          <p class="text-base sm:text-lg text-[#86868B] leading-relaxed">
+            Question-wise solved papers of 2023, 2024, and 2025 — prepared for <span class="text-[#1D1D1F] dark:text-white font-semibold">Kamalnath S</span>, MBA I Year, Sona College of Technology.
+          </p>
+          <div class="flex flex-wrap items-center gap-3 pt-2">
+            <button onclick="switchTab('theories')" class="px-5 py-2.5 rounded-full bg-[#0071E3] hover:bg-[#0077ED] text-white text-sm font-semibold shadow-sm transition">
+              Explore Diagrams & Theories
+            </button>
+            <button onclick="switchTab('y2025')" class="px-5 py-2.5 rounded-full bg-black/5 dark:bg-white/10 hover:bg-black/10 dark:hover:bg-white/15 text-sm font-semibold transition">
+              Jump to 2025 Paper
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- High-Yield Repeated Topics Grid -->
+      <div class="space-y-4">
+        <div class="flex items-center justify-between flex-wrap gap-2">
+          <div>
+            <h2 class="text-2xl font-bold tracking-tight">High-Yield Repeated Topics</h2>
+            <p class="text-sm text-[#86868B]">Questions marked with a green badge appeared across multiple exam years.</p>
+          </div>
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#34C759]/15 text-[#1D8338] dark:text-[#34C759] text-xs font-bold">
+            10 Core Topics
+          </span>
+        </div>
+
+        <div id="repeatedTopicsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          <!-- Populated by JS for clean searchability -->
+        </div>
+      </div>
+
+      <!-- Quick Formulas Bento Cards -->
+      <div class="space-y-4">
+        <div>
+          <h2 class="text-2xl font-bold tracking-tight">Quick Formulas</h2>
+          <p class="text-sm text-[#86868B]">Essential formulas to memorize for Part A & Part B calculations.</p>
+        </div>
+
+        <div id="formulasGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: THEORIES & DIAGRAMS ==================== -->
+    <section id="tab-theories" class="tab-panel hidden space-y-10">
+      <div class="space-y-1">
+        <h2 class="text-3xl font-bold tracking-tight">Accounting Theories & Interactive Diagrams</h2>
+        <p class="text-sm sm:text-base text-[#86868B]">Visual frameworks for quick conceptual recall in 2023, 2024, and 2025 exam papers.</p>
+      </div>
+
+      <!-- Diagram 1: The Accounting Cycle -->
+      <div class="apple-card p-6 sm:p-8 space-y-5">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-[#0071E3]">Diagram 1</span>
+          <h3 class="text-xl font-bold mt-1">The Accounting Cycle</h3>
+          <p class="text-sm text-[#86868B]">End-to-end flow from business transactions to management decision-making.</p>
+        </div>
+        <div class="overflow-x-auto pb-2">
+          <svg viewBox="0 0 920 120" class="w-full min-w-[700px] h-auto" role="img" aria-label="The Accounting Cycle Diagram">
+            <defs>
+              <marker id="arrowBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#0071E3"/>
+              </marker>
+            </defs>
+            <!-- Steps -->
+            <g transform="translate(10,20)">
+              <rect width="108" height="68" rx="14" fill="#0071E3" fill-opacity="0.1" stroke="#0071E3" stroke-width="1.5"/>
+              <text x="54" y="30" text-anchor="middle" font-size="11" font-weight="700" fill="#0071E3">1. Identify</text>
+              <text x="54" y="48" text-anchor="middle" font-size="11" font-weight="500" class="fill-[#1D1D1F] dark:fill-white">Transactions</text>
+            </g>
+            <line x1="118" y1="54" x2="140" y2="54" stroke="#0071E3" stroke-width="2" marker-end="url(#arrowBlue)"/>
+
+            <g transform="translate(142,20)">
+              <rect width="108" height="68" rx="14" fill="#0071E3" fill-opacity="0.1" stroke="#0071E3" stroke-width="1.5"/>
+              <text x="54" y="30" text-anchor="middle" font-size="11" font-weight="700" fill="#0071E3">2. Record</text>
+              <text x="54" y="48" text-anchor="middle" font-size="11" font-weight="500" class="fill-[#1D1D1F] dark:fill-white">Journal</text>
+            </g>
+            <line x1="250" y1="54" x2="272" y2="54" stroke="#0071E3" stroke-width="2" marker-end="url(#arrowBlue)"/>
+
+            <g transform="translate(274,20)">
+              <rect width="108" height="68" rx="14" fill="#0071E3" fill-opacity="0.1" stroke="#0071E3" stroke-width="1.5"/>
+              <text x="54" y="30" text-anchor="middle" font-size="11" font-weight="700" fill="#0071E3">3. Classify</text>
+              <text x="54" y="48" text-anchor="middle" font-size="11" font-weight="500" class="fill-[#1D1D1F] dark:fill-white">Ledger</text>
+            </g>
+            <line x1="382" y1="54" x2="404" y2="54" stroke="#0071E3" stroke-width="2" marker-end="url(#arrowBlue)"/>
+
+            <g transform="translate(406,20)">
+              <rect width="108" height="68" rx="14" fill="#34C759" fill-opacity="0.12" stroke="#34C759" stroke-width="1.5"/>
+              <text x="54" y="30" text-anchor="middle" font-size="11" font-weight="700" fill="#1D8338">4. Summarize</text>
+              <text x="54" y="48" text-anchor="middle" font-size="11" font-weight="500" class="fill-[#1D1D1F] dark:fill-white">Trial Balance</text>
+            </g>
+            <line x1="514" y1="54" x2="536" y2="54" stroke="#0071E3" stroke-width="2" marker-end="url(#arrowBlue)"/>
+
+            <g transform="translate(538,20)">
+              <rect width="108" height="68" rx="14" fill="#FF9500" fill-opacity="0.12" stroke="#FF9500" stroke-width="1.5"/>
+              <text x="54" y="30" text-anchor="middle" font-size="11" font-weight="700" fill="#C97000">5. Adjust</text>
+              <text x="54" y="48" text-anchor="middle" font-size="11" font-weight="500" class="fill-[#1D1D1F] dark:fill-white">Adjustments</text>
+            </g>
+            <line x1="646" y1="54" x2="668" y2="54" stroke="#0071E3" stroke-width="2" marker-end="url(#arrowBlue)"/>
+
+            <g transform="translate(670,20)">
+              <rect width="114" height="68" rx="14" fill="#AF52DE" fill-opacity="0.12" stroke="#AF52DE" stroke-width="1.5"/>
+              <text x="57" y="28" text-anchor="middle" font-size="11" font-weight="700" fill="#8E38B8">6. Final Accounts</text>
+              <text x="57" y="46" text-anchor="middle" font-size="10" font-weight="500" class="fill-[#1D1D1F] dark:fill-white">Trading · P&amp;L · BS</text>
+            </g>
+            <line x1="784" y1="54" x2="806" y2="54" stroke="#0071E3" stroke-width="2" marker-end="url(#arrowBlue)"/>
+
+            <g transform="translate(808,20)">
+              <rect width="102" height="68" rx="14" fill="#0071E3" stroke="#0071E3" stroke-width="1.5"/>
+              <text x="51" y="30" text-anchor="middle" font-size="11" font-weight="700" fill="#FFFFFF">7. Decide</text>
+              <text x="51" y="48" text-anchor="middle" font-size="10" font-weight="500" fill="#FFFFFF">Analysis</text>
+            </g>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Diagram 2: Interactive Accounting Equation -->
+      <div class="apple-card p-6 sm:p-8 space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-[#34C759]">Diagram 2 · Interactive</span>
+            <h3 class="text-xl font-bold mt-1">The Accounting Equation</h3>
+            <p class="text-sm text-[#86868B]">Tap a transaction to see how Assets = Liabilities + Capital always stays balanced.</p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button onclick="setEqStep(0)" class="eq-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-[#0071E3] text-white transition">Start Cash</button>
+            <button onclick="setEqStep(1)" class="eq-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-black/5 dark:bg-white/10 transition">Credit Purchase</button>
+            <button onclick="setEqStep(2)" class="eq-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-black/5 dark:bg-white/10 transition">Cash Sale (+Profit)</button>
+            <button onclick="setEqStep(3)" class="eq-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-black/5 dark:bg-white/10 transition">Drawings</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 items-center">
+          <div class="p-5 rounded-2xl bg-[#0071E3]/10 border border-[#0071E3]/20 text-center space-y-1">
+            <div class="text-xs font-bold uppercase text-[#0071E3]">Assets</div>
+            <div id="eqAssets" class="text-3xl font-extrabold tabular-nums">₹1,20,000</div>
+            <div id="eqAssetsDesc" class="text-xs text-[#86868B]">Cash: ₹1,20,000</div>
+          </div>
+          <div class="text-center text-2xl font-extrabold text-[#86868B]">=</div>
+          <div class="grid grid-cols-2 gap-3">
+            <div class="p-4 rounded-2xl bg-[#FF9500]/10 border border-[#FF9500]/20 text-center space-y-1">
+              <div class="text-xs font-bold uppercase text-[#C97000]">Liabilities</div>
+              <div id="eqLiab" class="text-2xl font-extrabold tabular-nums">₹0</div>
+              <div id="eqLiabDesc" class="text-[11px] text-[#86868B]">Creditors: ₹0</div>
+            </div>
+            <div class="p-4 rounded-2xl bg-[#34C759]/10 border border-[#34C759]/20 text-center space-y-1">
+              <div class="text-xs font-bold uppercase text-[#1D8338]">Capital</div>
+              <div id="eqCap" class="text-2xl font-extrabold tabular-nums">₹1,20,000</div>
+              <div id="eqCapDesc" class="text-[11px] text-[#86868B]">Owner Equity</div>
+            </div>
+          </div>
+        </div>
+        <div id="eqNote" class="text-xs text-[#86868B] bg-black/[0.03] dark:bg-white/[0.05] rounded-xl px-4 py-2.5">
+          Transaction (a) Started business with cash ₹1,20,000 → Cash (+₹1,20,000) and Capital (+₹1,20,000).
+        </div>
+      </div>
+
+      <!-- Diagram 3: Cost Sheet Cascade -->
+      <div class="apple-card p-6 sm:p-8 space-y-5">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-[#AF52DE]">Diagram 3</span>
+          <h3 class="text-xl font-bold mt-1">Cost Sheet Cascade Diagram</h3>
+          <p class="text-sm text-[#86868B]">Step-by-step build-up from Prime Cost to Selling Price (Sales).</p>
+        </div>
+        <div class="space-y-2.5 max-w-2xl">
+          <div class="flex items-center justify-between p-3.5 rounded-xl bg-black/[0.03] dark:bg-white/[0.05] text-sm">
+            <span class="font-medium">Direct Materials + Direct Labour + Direct Expenses</span>
+            <span class="font-bold text-[#0071E3] shrink-0 ml-3">= Prime Cost</span>
+          </div>
+          <div class="flex items-center justify-between p-3.5 rounded-xl bg-[#0071E3]/10 text-sm ml-4">
+            <span class="font-medium">+ Factory Overheads ± WIP (Opening − Closing) − Scrap</span>
+            <span class="font-bold text-[#0071E3] shrink-0 ml-3">= Works Cost</span>
+          </div>
+          <div class="flex items-center justify-between p-3.5 rounded-xl bg-[#AF52DE]/10 text-sm ml-8">
+            <span class="font-medium">+ Administrative Overheads</span>
+            <span class="font-bold text-[#8E38B8] shrink-0 ml-3">= Cost of Production</span>
+          </div>
+          <div class="flex items-center justify-between p-3.5 rounded-xl bg-[#FF9500]/10 text-sm ml-12">
+            <span class="font-medium">+ Opening Finished Goods − Closing Finished Goods</span>
+            <span class="font-bold text-[#C97000] shrink-0 ml-3">= COGS</span>
+          </div>
+          <div class="flex items-center justify-between p-3.5 rounded-xl bg-[#FF3B30]/10 text-sm ml-16">
+            <span class="font-medium">+ Selling & Distribution Overheads</span>
+            <span class="font-bold text-[#D70015] shrink-0 ml-3">= Cost of Sales</span>
+          </div>
+          <div class="flex items-center justify-between p-3.5 rounded-xl bg-[#34C759]/15 border border-[#34C759]/30 text-sm ml-20">
+            <span class="font-semibold">+ Profit (or − Loss)</span>
+            <span class="font-extrabold text-[#1D8338] dark:text-[#34C759] shrink-0 ml-3">= SALES</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Diagram 4: Interactive Break-Even (CVP) Chart -->
+      <div class="apple-card p-6 sm:p-8 space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-[#0071E3]">Diagram 4 · Live Interactive Chart</span>
+            <h3 class="text-xl font-bold mt-1">Break-Even (CVP) Analysis</h3>
+            <p class="text-sm text-[#86868B]">Drag the sliders to see how Price, Variable Cost, and Fixed Cost shift the Break-Even Point.</p>
+          </div>
+          <div class="flex items-center gap-3">
+            <div class="px-3.5 py-2 rounded-2xl bg-[#0071E3]/10 text-center">
+              <div class="text-[10px] font-bold uppercase text-[#0071E3]">BEP (Units)</div>
+              <div id="bepUnitsDisplay" class="text-lg font-extrabold tabular-nums">1,000</div>
+            </div>
+            <div class="px-3.5 py-2 rounded-2xl bg-[#34C759]/15 text-center">
+              <div class="text-[10px] font-bold uppercase text-[#1D8338] dark:text-[#34C759]">BEP (Sales)</div>
+              <div id="bepSalesDisplay" class="text-lg font-extrabold tabular-nums">₹70,000</div>
+            </div>
+            <div class="px-3.5 py-2 rounded-2xl bg-[#AF52DE]/10 text-center">
+              <div class="text-[10px] font-bold uppercase text-[#8E38B8]">P/V Ratio</div>
+              <div id="pvRatioDisplay" class="text-lg font-extrabold tabular-nums">71.4%</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-center">
+          <!-- Sliders -->
+          <div class="space-y-5">
+            <div>
+              <div class="flex justify-between text-xs font-semibold mb-1.5">
+                <span>Selling Price / Unit</span>
+                <span id="spVal" class="tabular-nums text-[#0071E3]">₹70</span>
+              </div>
+              <input id="spSlider" type="range" min="30" max="150" value="70" class="w-full" oninput="updateBEPChart()">
+            </div>
+            <div>
+              <div class="flex justify-between text-xs font-semibold mb-1.5">
+                <span>Variable Cost / Unit</span>
+                <span id="vcVal" class="tabular-nums text-[#FF9500]">₹20</span>
+              </div>
+              <input id="vcSlider" type="range" min="5" max="100" value="20" class="w-full" oninput="updateBEPChart()">
+            </div>
+            <div>
+              <div class="flex justify-between text-xs font-semibold mb-1.5">
+                <span>Fixed Cost (Total)</span>
+                <span id="fcVal" class="tabular-nums text-[#FF3B30]">₹50,000</span>
+              </div>
+              <input id="fcSlider" type="range" min="10000" max="150000" step="5000" value="50000" class="w-full" oninput="updateBEPChart()">
+            </div>
+            <div class="text-xs text-[#86868B] leading-relaxed p-3 rounded-xl bg-black/[0.03] dark:bg-white/[0.05]">
+              Default values match <strong class="text-[#1D1D1F] dark:text-white">2025 Q8(a)(ii) Barbie Toys</strong>: SP ₹70, VC ₹20, FC ₹50,000 → BEP 1,000 toys.
+            </div>
+          </div>
+
+          <!-- Dynamic SVG Chart -->
+          <div class="lg:col-span-2">
+            <svg id="bepSvg" viewBox="0 0 560 300" class="w-full h-auto rounded-2xl bg-black/[0.02] dark:bg-white/[0.03] border border-black/5 dark:border-white/10"></svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- Diagram 5: Cash Flow Statement (AS-3) 3 Pillars -->
+      <div class="apple-card p-6 sm:p-8 space-y-5">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-[#34C759]">Diagram 5</span>
+          <h3 class="text-xl font-bold mt-1">Cash Flow Statement (AS-3) 3-Pillar Architecture</h3>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="p-5 rounded-2xl bg-[#0071E3]/10 border border-[#0071E3]/20 space-y-2">
+            <div class="text-sm font-bold text-[#0071E3]">A. Operating Activities</div>
+            <p class="text-xs text-[#86868B]">Main revenue-producing activities.</p>
+            <ul class="text-xs space-y-1 list-disc list-inside">
+              <li>Cash from customers</li>
+              <li>Payment to suppliers & staff</li>
+              <li>Income tax paid</li>
+            </ul>
+          </div>
+          <div class="p-5 rounded-2xl bg-[#AF52DE]/10 border border-[#AF52DE]/20 space-y-2">
+            <div class="text-sm font-bold text-[#8E38B8]">B. Investing Activities</div>
+            <p class="text-xs text-[#86868B]">Long-term assets & investments.</p>
+            <ul class="text-xs space-y-1 list-disc list-inside">
+              <li>Buy / sell plant, land, building</li>
+              <li>Purchase / sale of shares</li>
+              <li>Interest & dividend received</li>
+            </ul>
+          </div>
+          <div class="p-5 rounded-2xl bg-[#FF9500]/10 border border-[#FF9500]/20 space-y-2">
+            <div class="text-sm font-bold text-[#C97000]">C. Financing Activities</div>
+            <p class="text-xs text-[#86868B]">Changes in capital & borrowings.</p>
+            <ul class="text-xs space-y-1 list-disc list-inside">
+              <li>Issue of shares / debentures</li>
+              <li>Bank loan taken or repaid</li>
+              <li>Dividend paid / drawings</li>
+            </ul>
+          </div>
+        </div>
+        <div class="text-center text-sm font-bold p-3 rounded-xl bg-[#34C759]/15 text-[#1D8338] dark:text-[#34C759]">
+          A + B + C = Net Cash Flow &nbsp;+&nbsp; Opening Cash &amp; Bank &nbsp;=&nbsp; Closing Cash &amp; Bank ✓
+        </div>
+      </div>
+
+      <!-- Diagram 6 & 7: Ratio Hierarchy & Variance Tree -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <!-- Diagram 6 -->
+        <div class="apple-card p-6 space-y-4">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-[#0071E3]">Diagram 6</span>
+            <h3 class="text-lg font-bold mt-1">Financial Ratio Hierarchy</h3>
+          </div>
+          <div class="space-y-3 text-xs">
+            <div class="p-3.5 rounded-xl bg-[#0071E3]/10">
+              <div class="font-bold text-[#0071E3] mb-1">1. Liquidity (Short-term)</div>
+              <div>Current Ratio (Ideal <strong>2:1</strong>) · Quick Ratio (Ideal <strong>1:1</strong>)</div>
+            </div>
+            <div class="p-3.5 rounded-xl bg-[#FF9500]/10">
+              <div class="font-bold text-[#C97000] mb-1">2. Solvency / Leverage (Long-term)</div>
+              <div>Debt-Equity (Max <strong>2:1</strong>) · Proprietary Ratio · Interest Cover (<strong>3+</strong>)</div>
+            </div>
+            <div class="p-3.5 rounded-xl bg-[#34C759]/10">
+              <div class="font-bold text-[#1D8338] dark:text-[#34C759] mb-1">3. Profitability</div>
+              <div>GP Ratio · NP Ratio · ROCE · ROE · EPS</div>
+            </div>
+            <div class="p-3.5 rounded-xl bg-[#AF52DE]/10">
+              <div class="font-bold text-[#8E38B8] mb-1">4. Activity / Turnover</div>
+              <div>Stock Turnover · Debtors Turnover · Fixed Asset Turnover</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Diagram 7 -->
+        <div class="apple-card p-6 space-y-4">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-[#FF3B30]">Diagram 7</span>
+            <h3 class="text-lg font-bold mt-1">Variance Analysis Tree</h3>
+          </div>
+          <div class="space-y-4 text-xs">
+            <div class="space-y-2">
+              <div class="p-2.5 rounded-xl bg-[#0071E3] text-white font-bold text-center">Material Cost Variance (SC − AC)</div>
+              <div class="grid grid-cols-2 gap-2">
+                <div class="p-2.5 rounded-xl bg-[#0071E3]/10 text-center">
+                  <div class="font-bold text-[#0071E3]">Price Variance</div>
+                  <div class="text-[11px] text-[#86868B]">(SP − AP) × AQ</div>
+                </div>
+                <div class="p-2.5 rounded-xl bg-[#0071E3]/10 text-center">
+                  <div class="font-bold text-[#0071E3]">Usage Variance</div>
+                  <div class="text-[11px] text-[#86868B]">(SQ − AQ) × SP</div>
+                  <div class="mt-1.5 flex justify-center gap-1 text-[10px] font-semibold">
+                    <span class="px-2 py-0.5 rounded bg-white dark:bg-[#2C2C2E]">Mix</span>
+                    <span class="px-2 py-0.5 rounded bg-white dark:bg-[#2C2C2E]">Yield</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="space-y-2 pt-2 border-t border-black/5 dark:border-white/10">
+              <div class="p-2.5 rounded-xl bg-[#AF52DE] text-white font-bold text-center">Labour Cost Variance (SC − AC)</div>
+              <div class="grid grid-cols-2 gap-2">
+                <div class="p-2.5 rounded-xl bg-[#AF52DE]/10 text-center">
+                  <div class="font-bold text-[#8E38B8]">Rate Variance (LRV)</div>
+                  <div class="text-[11px] text-[#86868B]">(SR − AR) × AH paid</div>
+                </div>
+                <div class="p-2.5 rounded-xl bg-[#AF52DE]/10 text-center">
+                  <div class="font-bold text-[#8E38B8]">Efficiency (LEV)</div>
+                  <div class="text-[11px] text-[#86868B]">(SH − AH) × SR</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- GAAP Concepts & Conventions -->
+      <div class="space-y-4">
+        <div>
+          <h3 class="text-2xl font-bold tracking-tight">Core GAAP Concepts & Conventions</h3>
+          <p class="text-sm text-[#86868B]">Frequently tested in 2023 Q6(a)(ii), 2024 Q6(a)(i), and 2025 Q6(a)(ii).</p>
+        </div>
+        <div id="gaapGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: 2023 PAPER ==================== -->
+    <section id="tab-y2023" class="tab-panel hidden space-y-6">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="text-3xl font-bold tracking-tight">November 2023 Paper</h2>
+          <p class="text-sm text-[#86868B]">P23MBA101 · Part A (5×4 = 20 marks) · Part B (5×16 = 80 marks)</p>
+        </div>
+        <div class="flex gap-2 no-print">
+          <button onclick="expandAll('list-2023', true)" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-black/5 dark:bg-white/10">Expand All</button>
+          <button onclick="expandAll('list-2023', false)" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-black/5 dark:bg-white/10">Collapse All</button>
+        </div>
+      </div>
+      <div id="list-2023" class="space-y-3"></div>
+    </section>
+
+    <!-- ==================== TAB 4: 2024 PAPER ==================== -->
+    <section id="tab-y2024" class="tab-panel hidden space-y-6">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="text-3xl font-bold tracking-tight">November 2024 Paper</h2>
+          <p class="text-sm text-[#86868B]">P23MBA101 · Part A (5×4 = 20 marks) · Part B (5×16 = 80 marks)</p>
+        </div>
+        <div class="flex gap-2 no-print">
+          <button onclick="expandAll('list-2024', true)" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-black/5 dark:bg-white/10">Expand All</button>
+          <button onclick="expandAll('list-2024', false)" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-black/5 dark:bg-white/10">Collapse All</button>
+        </div>
+      </div>
+      <div id="list-2024" class="space-y-3"></div>
+    </section>
+
+    <!-- ==================== TAB 5: 2025 PAPER ==================== -->
+    <section id="tab-y2025" class="tab-panel hidden space-y-6">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="text-3xl font-bold tracking-tight">May 2025 Paper</h2>
+          <p class="text-sm text-[#86868B]">P23MBA101 · Part A (5×4 = 20 marks) · Part B (5×16 = 80 marks)</p>
+        </div>
+        <div class="flex gap-2 no-print">
+          <button onclick="expandAll('list-2025', true)" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-black/5 dark:bg-white/10">Expand All</button>
+          <button onclick="expandAll('list-2025', false)" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-black/5 dark:bg-white/10">Collapse All</button>
+        </div>
+      </div>
+      <div id="list-2025" class="space-y-3"></div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-black/5 dark:border-white/10 py-6 mt-12 no-print">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-[#86868B]">
+      <div>P23MBA101 · Accounting for Decision Making · Prepared for <strong class="text-[#1D1D1F] dark:text-white">Kamalnath S</strong></div>
+      <div>Sona College of Technology · Exam: 29.12.2026</div>
+    </div>
+  </footer>
+
+  <script>
+    /* ================= DATA ================= */
+    const repeatedTopics = [
+      { title: "Users of Accounting Information", years: "2023 Q1 · 2024 Q1 · 2025 Q1", tag: "High Yield" },
+      { title: "Final Accounts with Adjustments", years: "2023 Q6b · 2024 Q6b · 2025 Q6b", tag: "Every Year" },
+      { title: "Ratio Analysis (Calculate & Comment)", years: "2023 Q7a · 2024 Q2, Q7a · 2025 Q2, Q7a", tag: "Every Year" },
+      { title: "Cash Flow Statement (AS-3)", years: "2023 Q7b · 2024 Q7b", tag: "Repeated" },
+      { title: "Break-Even / Marginal Costing", years: "2023 Q8a · 2024 Q3, Q8b · 2025 Q8a", tag: "Every Year" },
+      { title: "Make or Buy Decision", years: "2023 Q8b · 2024 Q8b · 2025 Q4", tag: "Every Year" },
+      { title: "Flexible Budget", years: "2023 Q9a · 2024 Q9a · 2025 Q9a", tag: "Every Year" },
+      { title: "Material & Labour Variances", years: "2023 Q4, Q9b · 2024 Q9b · 2025 Q9a", tag: "Every Year" },
+      { title: "Cost Sheet", years: "2024 Q8a · 2025 Q8b", tag: "Repeated" },
+      { title: "Fintech, AI, Blockchain, Cloud, Excel & Prowess", years: "Unit 5: Q5 & Q10 (All 3 Years)", tag: "Every Year" }
+    ];
+
+    const formulas = [
+      { name: "Prime Cost", formula: "Direct Material + Direct Labour + Direct Expenses" },
+      { name: "Works Cost", formula: "Prime Cost + Factory Overheads ± WIP" },
+      { name: "Contribution & P/V Ratio", formula: "Sales − Variable Cost ; (Contribution ÷ Sales) × 100" },
+      { name: "Break-Even Point", formula: "FC ÷ P/V Ratio (₹) or FC ÷ Contrib./unit (units)" },
+      { name: "Material Price / Usage", formula: "(SP − AP) × AQ ; (SQ − AQ) × SP" },
+      { name: "Labour Rate / Efficiency", formula: "(SR − AR) × Actual Hours Paid ; (SH − AH) × SR" },
+      { name: "Current / Quick Ratio", formula: "CA ÷ CL ; (CA − Stock − Prepaid) ÷ CL" },
+      { name: "Stock Turnover", formula: "COGS ÷ Average Stock" }
+    ];
+
+    const gaapList = [
+      { name: "Business Entity", meaning: "Business and owner are separate legal/accounting entities.", ex: "Personal bill paid by owner is Drawings." },
+      { name: "Going Concern", meaning: "Business will continue operating for the foreseeable future.", ex: "Plant shown at cost less depreciation." },
+      { name: "Money Measurement", meaning: "Only transactions measurable in money are recorded.", ex: "Employee skill is not recorded." },
+      { name: "Cost Concept", meaning: "Assets are recorded at historical purchase cost.", ex: "Land bought for ₹10L stays at ₹10L." },
+      { name: "Dual Aspect", meaning: "Every debit has an equal and corresponding credit.", ex: "Dr Purchases, Cr Cash." },
+      { name: "Accounting Period", meaning: "Books are closed periodically (usually yearly).", ex: "Year ending 31st March." },
+      { name: "Matching", meaning: "Match expenses to revenues of the same period.", ex: "Outstanding rent charged to current year." },
+      { name: "Realisation", meaning: "Revenue is recognised when earned, not just collected.", ex: "Credit sale recorded on delivery." },
+      { name: "Conservatism", meaning: "Provide for anticipated losses, ignore unearned profits.", ex: "Provision for doubtful debts." },
+      { name: "Consistency", meaning: "Follow the same accounting method year after year.", ex: "SLM depreciation every year." },
+      { name: "Full Disclosure", meaning: "Show all material facts relevant to users.", ex: "Pending court case disclosed in notes." },
+      { name: "Materiality", meaning: "Focus on items significant enough to affect decisions.", ex: "Small stationery expensed immediately." }
+    ];
+
+    const papers = {
+      "2023": [
+        { q: "Q1", part: "A", marks: 4, repeated: true, title: "Primary purposes of accounting information for any two users", body: "Owners/Investors check profit, return & safety of investment to decide buy/hold/sell. Lenders/Banks check liquidity & debt ratios to assess repayment ability before sanctioning loans. Management uses budgets/variances for planning & control." },
+        { q: "Q2", part: "A", marks: 4, repeated: false, title: "Tools of financial statement analysis", body: "Comparative statements (trend over years), Common-size statements (% of sales/assets), Trend analysis (index numbers), Ratio analysis (liquidity, solvency, profitability, turnover), Fund flow & Cash flow statements, Break-even / CVP analysis." },
+        { q: "Q3", part: "A", marks: 4, repeated: false, title: "Compute Prime Cost and Factory Cost (ABC Co.)", body: "Material consumed ₹4,50,000 + Direct wages ₹2,30,000 = <strong>Prime Cost ₹6,80,000</strong>. Add Factory overheads ₹92,000 = <strong>Factory Cost ₹7,72,000</strong>. (Admin ₹30,000 & S&D ₹20,000 excluded; Total Cost ₹8,22,000, Profit ₹78,000)." },
+        { q: "Q4", part: "A", marks: 4, repeated: true, title: "Labour Rate Variance & Efficiency Variance with example", body: "LRV = (SR − AR) × AH paid = (10 − 11) × 220 = <strong>₹2,200 (A)</strong>. LEV = (SH − AH) × SR = (200 − 220) × 10 = <strong>₹2,000 (A)</strong>. Splits labour variance into HR/wage policy vs production efficiency." },
+        { q: "Q5", part: "A", marks: 4, repeated: true, title: "Prowess database for accounting information analysis", body: "CMIE database covering 40,000+ Indian companies. Provides multi-year Balance Sheet, P&L, cash flows, ratios, shareholding. Exportable to Excel for peer benchmarking, industry comparison, and student research." },
+        { q: "Q6(a)(i)", part: "B", marks: 6, repeated: false, title: "Trial Balance as an error-detection tool", body: "Detects wrong posting, wrong balancing, one-sided omission. Does NOT detect complete omission, error of principle, compensating errors, wrong account with correct amount. Agreement is only prima facie proof of accuracy." },
+        { q: "Q6(a)(ii)", part: "B", marks: 10, repeated: true, title: "Generally Accepted Accounting Principles (GAAP)", body: "See Theories & Diagrams tab for all 12 core GAAP concepts & conventions (Business Entity, Going Concern, Money Measurement, Cost, Dual Aspect, Accounting Period, Matching, Realisation, Conservatism, Consistency, Full Disclosure, Materiality) with examples." },
+        { q: "Q6(b)(i)", part: "B", marks: 6, repeated: true, title: "Integrating environmental accounting into financial reporting", body: "Separate ledger heads for waste/emissions/energy; provisions for clean-up (Ind AS 37); disclose in BRSR/GRI/notes & Sec 135 CSR. Benefits: cost control, brand image, green funding." },
+        { q: "Q6(b)(ii)", part: "B", marks: 10, repeated: true, title: "Mr. Nitin — Trading, P&L Account & Balance Sheet", body: "Closing Stock ₹16,000. <strong>Gross Profit: ₹19,300</strong> (Net Sales ₹2,33,920; Total ₹2,49,920). <strong>Net Profit: ₹6,360</strong>. <strong>Balance Sheet Total: ₹1,04,760</strong> (Capital ₹77,160 after NP & drawings ₹14,200)." },
+        { q: "Q7(a)(i)", part: "B", marks: 6, repeated: true, title: "Classification of ratios for future growth", body: "4 classes: Liquidity (Current/Quick), Solvency (D/E, Proprietary, Interest cover), Profitability (GP, NP, ROCE, ROE, EPS), Activity/Turnover (Stock, Debtors, Fixed asset). Limits: historical data, window dressing." },
+        { q: "Q7(a)(ii)", part: "B", marks: 10, repeated: true, title: "Ratio calculations & comment", body: "CA ₹5,00,000; CL ₹2,00,000; Liquid Assets ₹2,55,000; Shareholders' Funds ₹10,00,000; Total Assets ₹16,00,000.<br>• <strong>Current Ratio:</strong> 2.5:1 (Ideal 2:1)<br>• <strong>Liquid Ratio:</strong> 1.28:1 (Ideal 1:1)<br>• <strong>Proprietary Ratio:</strong> 0.625 (62.5%)<br>• <strong>Debt-Equity Ratio:</strong> 0.4:1 (Safe < 2:1)." },
+        { q: "Q7(b)(i)", part: "B", marks: 6, repeated: true, title: "Three cash flow activities as per AS-3", body: "Operating (core revenue), Investing (long-term assets & investments), Financing (capital & borrowings). Direct or indirect method allowed for operating activities." },
+        { q: "Q7(b)(ii)", part: "B", marks: 10, repeated: true, title: "ABC Ltd — Cash Flow Statement", body: "Depreciation ₹18,000; Loss on machine ₹2,000; Drawings ₹17,000.<br>• <strong>Operating Cash Flow:</strong> ₹59,000<br>• <strong>Investing Cash Flow:</strong> ₹(30,000)<br>• <strong>Financing Cash Flow:</strong> ₹(32,000)<br>• Net decrease ₹(3,000) + Opening ₹10,000 = <strong>Closing Cash ₹7,000 ✓</strong>" },
+        { q: "Q8(a)(i)", part: "B", marks: 8, repeated: true, title: "Techniques of marginal costing & importance", body: "Only variable costs charged to products. Techniques: Contribution, P/V ratio, BEP, Margin of Safety, CVP analysis, Differential costing. Used for make/buy, special orders, pricing, product mix, shutdown decisions." },
+        { q: "Q8(a)(ii)", part: "B", marks: 8, repeated: true, title: "BEP sales, units for ₹6,000 profit & 10% profit on sales", body: "SP ₹20, VC ₹14, Contribution ₹6, P/V 30%, FC ₹7,92,000.<br>(i) <strong>BEP Sales:</strong> 7,92,000 ÷ 0.30 = <strong>₹26,40,000</strong><br>(ii) <strong>Units for ₹6,000 profit:</strong> (7,92,000 + 6,000) ÷ 6 = <strong>1,33,000 units</strong><br>(iii) <strong>Profit = 10% of sales:</strong> <strong>1,98,000 units</strong> (Sales ₹39,60,000)." },
+        { q: "Q8(b)(i)", part: "B", marks: 8, repeated: true, title: "Make or buy decision principles & factors", body: "Compare relevant cost (variable + avoidable fixed + opportunity cost) with buying price. Unavoidable fixed cost is ignored. Factors: spare capacity, quality, reliability, secrecy, supplier stability." },
+        { q: "Q8(b)(ii)", part: "B", marks: 8, repeated: true, title: "XYZ & Co — Should Division C be closed down?", body: "Division C shows loss ₹8,400 but earns <strong>Contribution ₹19,600</strong> (Sales ₹84,000 − VC ₹64,400). If closed, fixed cost ₹28,000 continues, dropping total profit to ₹43,400. <strong>Advice: Do NOT close Division C.</strong>" },
+        { q: "Q9(a)(i)", part: "B", marks: 8, repeated: true, title: "Types of budgets & decision-making impact", body: "Sales (base), Production, Material/Purchase, Labour, Cash, Capital Expenditure, Master budget. Flexible budgets adapt to activity; ZBB justifies every expense from zero." },
+        { q: "Q9(a)(ii)", part: "B", marks: 8, repeated: true, title: "Flexible budget for 7,500 units", body: "Variable cost (10,000 units ₹13,73,000) → 7,500 units: <strong>₹10,29,750</strong>. Fixed cost: <strong>₹1,77,000</strong>.<br><strong>Total Cost: ₹12,06,750 | Cost per unit: ₹160.90</strong> (vs ₹155.00 at 10,000 units)." },
+        { q: "Q9(b)(i)", part: "B", marks: 8, repeated: false, title: "Role of standard costing in continuous improvement", body: "Compares pre-determined cost with actuals; supports management by exception, Kaizen continuous improvement, pricing, budgeting & cost control." },
+        { q: "Q9(b)(ii)", part: "B", marks: 8, repeated: true, title: "Material Cost Variance & Material Price Variance", body: "Std cost for 102 kg: ₹367.20; Actual cost: ₹372.00.<br>• <strong>Material Cost Variance:</strong> <strong>₹4.80 (A)</strong><br>• <strong>Material Price Variance:</strong> A ₹7 (A) + B ₹25 (F) = <strong>₹18 (F)</strong>." },
+        { q: "Q10(a)", part: "B", marks: 16, repeated: true, title: "Case: Company XYZ — Fintech, Cloud & Blockchain in AIS", body: "Speed & accuracy via cloud real-time entries, automated bank reconciliation, blockchain immutable ledgers & smart contracts. Challenges: high initial cost, cybersecurity/DPDP Act, staff resistance, legacy integration." },
+        { q: "Q10(b)", part: "B", marks: 16, repeated: false, title: "Case: Acme Manufacturing — AI-Powered Accounts Payable", body: "Challenges: ERP integration cost, poor invoice quality, staff fear of job loss, vendor data security, downtime. Other AI areas: AR collections, fraud/anomaly detection, forecasting, GST auto-reconciliation (GSTR-2B)." }
+      ],
+      "2024": [
+        { q: "Q1", part: "A", marks: 4, repeated: true, title: "Key users of accounting information", body: "Same as 2023 Q1: Owners/Investors, Lenders/Banks, Management, Government/Tax, Employees & Customers." },
+        { q: "Q2", part: "A", marks: 4, repeated: true, title: "Gross Profit Ratio & Net Profit Ratio", body: "Sales ₹2,00,000; GP ₹70,000; NP ₹50,000.<br>• <strong>GP Ratio:</strong> 70,000 ÷ 2,00,000 × 100 = <strong>35%</strong><br>• <strong>NP Ratio:</strong> 50,000 ÷ 2,00,000 × 100 = <strong>25%</strong>." },
+        { q: "Q3", part: "A", marks: 4, repeated: true, title: "CVP analysis for target profit", body: "Target units = (FC + Target Profit) ÷ Contribution/unit. Example: Price ₹100, VC ₹60, FC ₹2,00,000, Profit ₹1,00,000 → <strong>7,500 units</strong>." },
+        { q: "Q4", part: "A", marks: 4, repeated: false, title: "Zero-Based Budgeting (ZBB) implementation", body: "Justify every expense from zero each period. Steps: decision units → decision packages → ranking → allocate funds → review." },
+        { q: "Q5", part: "A", marks: 4, repeated: true, title: "Cloud-based accounting for real-time tracking", body: "Live bank feeds & dashboards (Zoho Books, Tally on Cloud, QuickBooks), auto invoicing/GST, anywhere collaboration, auto backups." },
+        { q: "Q6(a)(i)", part: "B", marks: 8, repeated: true, title: "Concepts linking to Objectivity, Reliability, Consistency & Comparability", body: "Objectivity (Cost, Money measurement, Realisation); Reliability (Dual aspect, Going concern, Conservatism, Materiality); Consistency (Consistency, Accounting period); Comparability (Full disclosure, Entity, Ind AS)." },
+        { q: "Q6(a)(ii)", part: "B", marks: 8, repeated: true, title: "Environmental accounting & BRSR sustainability reporting", body: "Identify waste/energy/water costs, carbon accounting, Ind AS 37 provisions, BRSR/GRI reporting & Sec 135 CSR." },
+        { q: "Q6(b)", part: "B", marks: 16, repeated: true, title: "Mr. Ramesh — Trading, P&L Account & Balance Sheet", body: "<strong>Gross Profit: ₹41,715</strong> · <strong>Net Profit: ₹10,115</strong> (after dep. ₹8,000, O/S salaries ₹2,000, prepaid ins. ₹200) · <strong>Balance Sheet Total: ₹84,170</strong>." },
+        { q: "Q7(a)(i)", part: "B", marks: 8, repeated: true, title: "Tools of financial statement analysis", body: "Same as 2023 Q2, plus Excel / Power BI dashboards and Prowess for data-driven analysis." },
+        { q: "Q7(a)(ii)", part: "B", marks: 8, repeated: true, title: "Impact & interpretation of financial ratios", body: "Compare against past years, industry average, and budget. Read liquidity, solvency, profitability, and turnover ratios together." },
+        { q: "Q7(b)", part: "B", marks: 16, repeated: true, title: "Excel Ltd — Cash Flow Statement (AS-3)", body: "NP before tax ₹1,03,000; Dep. ₹30,000; Goodwill w/o ₹25,000.<br>• <strong>Operating:</strong> ₹75,000<br>• <strong>Investing:</strong> ₹(1,20,000)<br>• <strong>Financing:</strong> ₹38,000<br>• Net decrease ₹(7,000) + Opening ₹25,000 = <strong>Closing Cash ₹18,000 ✓</strong>" },
+        { q: "Q8(a)(i)", part: "B", marks: 8, repeated: false, title: "Job Order Costing vs Process Costing", body: "Job: custom order, unique WIP (printing, construction, tailoring). Process: continuous mass production, equivalent units (textile, cement, chemicals, oil)." },
+        { q: "Q8(a)(ii)", part: "B", marks: 8, repeated: true, title: "Cost Sheet (17,100 produced, 16,000 sold @ ₹4)", body: "Prime Cost ₹24,000 · <strong>Works Cost ₹24,900</strong> · <strong>COP ₹29,880</strong> (₹1.747/unit) · COGS ₹27,958 · Cost of Sales ₹35,958 · <strong>Sales ₹64,000 · Profit ₹28,042</strong>." },
+        { q: "Q8(b)(i)", part: "B", marks: 8, repeated: true, title: "Suresh Ltd — Make or Buy (₹10 vs ₹9)", body: "Variable cost = ₹9.50; Fixed ₹1.50 unavoidable.<br>• At <strong>₹10</strong>: Buying costs ₹0.50 more → <strong>Reject (Make)</strong>.<br>• At <strong>₹9</strong>: Saves ₹0.50/unit → <strong>Accept (Buy)</strong>." },
+        { q: "Q8(b)(ii)", part: "B", marks: 8, repeated: true, title: "S.V. Ltd — P/V Ratio, Fixed Cost & BEP", body: "Change in profit ₹20,000 ÷ Change in sales ₹50,000 = <strong>P/V 40%</strong>.<br>• <strong>Fixed Expenses: ₹2,60,000</strong> (year)<br>• <strong>Break-Even Sales: ₹6,50,000</strong>." },
+        { q: "Q9(a)(i)", part: "B", marks: 8, repeated: true, title: "Classification of budgets & budgetary control", body: "By function, flexibility (fixed/flexible), time (long/short/rolling), approach (ZBB/performance)." },
+        { q: "Q9(a)(ii)", part: "B", marks: 8, repeated: true, title: "Flexible Budget at 70%, 80% & 90% capacity", body: "• <strong>70%:</strong> Total ₹58,150 (₹0.536/hr)<br>• <strong>80%:</strong> Total ₹62,000 (₹0.500/hr)<br>• <strong>90%:</strong> Total ₹65,850 (₹0.472/hr)." },
+        { q: "Q9(b)(i)", part: "B", marks: 8, repeated: true, title: "LRV & LEV significance with example", body: "Same as 2023 Q4: LRV = HR/wage policy; LEV = production/supervision efficiency." },
+        { q: "Q9(b)(ii)", part: "B", marks: 8, repeated: true, title: "Material Usage, Price & Cost Variances", body: "SQ 3,00,000 kg @ ₹1 = ₹3,00,000; AQ 2,80,000 kg = ₹2,52,000 (₹0.90/kg).<br>• <strong>Usage:</strong> ₹20,000 (F) · <strong>Price:</strong> ₹28,000 (F) · <strong>Cost:</strong> ₹48,000 (F)." },
+        { q: "Q10(a)", part: "B", marks: 16, repeated: true, title: "Case: Alpha Ltd (FMCG) Cloud Financial Software", body: "Real-time cash flow dashboards, live budget vs actuals, scenario forecasting. Risks: cost, migration errors, cyber/privacy, resistance." },
+        { q: "Q10(b)", part: "B", marks: 16, repeated: true, title: "Case: Sun Electronics — Blockchain for Receivables", body: "Shared immutable ledger, smart contracts auto-release payments, faster collections, lower bad debts & reconciliation cost." }
+      ],
+      "2025": [
+        { q: "Q1", part: "A", marks: 4, repeated: true, title: "Main users of accounting information", body: "Same as 2023 Q1: Owners, Lenders, Management, Government, Employees & Customers." },
+        { q: "Q2", part: "A", marks: 4, repeated: true, title: "CA, CL & Stock Turnover Ratio", body: "CR 2.5 & WC ₹60,000 → <strong>CL ₹40,000</strong>, <strong>CA ₹1,00,000</strong>. COGS ₹2,40,000 ÷ Avg Stock ₹30,000 = <strong>Stock Turnover 8 times</strong>." },
+        { q: "Q3", part: "A", marks: 4, repeated: false, title: "Job costing for small business owners", body: "Fixes accurate quotes, tracks profit per order, controls wastage. Tailoring example: Cloth ₹3,000 + Wages ₹2,000 + OH ₹500 = Cost ₹5,500 + 20% = Quote ₹6,600." },
+        { q: "Q4", part: "A", marks: 4, repeated: true, title: "Plastic Mfg — Make or Buy Component X", body: "Variable cost ₹5.00; Fixed ₹1.25 unavoidable.<br>• At <strong>₹5.75</strong>: <strong>Make</strong> (saves ₹0.75).<br>• At <strong>₹4.85</strong>: <strong>Buy</strong> (saves ₹0.15)." },
+        { q: "Q5", part: "A", marks: 4, repeated: true, title: "Technology-based vs Traditional Accounting", body: "Cloud software (Tally Prime, Zoho, SAP), real-time dashboards, e-invoice/GST, OCR, RPA, AI fraud detection & 100% audit testing." },
+        { q: "Q6(a)(i)", part: "B", marks: 8, repeated: false, title: "Accounting Equation Table", body: "Cash ₹1,57,000 + Stock ₹25,000 − Debtors adj ₹50,000 = <strong>Assets ₹1,32,000</strong> = Liabilities (NIL) + <strong>Capital ₹1,32,000 ✓</strong>." },
+        { q: "Q6(a)(ii)", part: "B", marks: 8, repeated: false, title: "Ram's Case & AS-2 Stock Valuation", body: "Business entity (record drawings), Going concern, Conservatism. Closing stock valued at <strong>lower of cost or NRV (AS-2 / Ind AS-2)</strong>." },
+        { q: "Q6(b)", part: "B", marks: 16, repeated: true, title: "Madan — Trading, P&L Account & Balance Sheet", body: "<strong>Gross Profit: ₹1,43,000</strong> · <strong>Net Profit: ₹98,190</strong> (Dep. ₹16,000, Further BD ₹800, Prov. ₹3,010) · <strong>Balance Sheet Total: ₹2,23,190</strong>." },
+        { q: "Q7(a)(i)", part: "B", marks: 8, repeated: false, title: "Comparative Balance Sheet (2022 vs 2023)", body: "Total funds grew <strong>+22.0%</strong> (₹8,62,000 → ₹10,52,000). Financed by fresh equity (+50%) & debentures (+62.5%); creditors fell −54.1%; cash rose +68.8%." },
+        { q: "Q7(a)(ii)", part: "B", marks: 8, repeated: false, title: "Common Size Balance Sheet — MSW Works", body: "Each item ÷ Total × 100 (2022: ₹9,47,200; 2023: ₹11,36,800). Land & building jumped 27.87% → 57.42%; cash dropped 9.97% → 0.70% (liquidity risk)." },
+        { q: "Q7(b)", part: "B", marks: 16, repeated: true, title: "Balance Sheet from given ratios", body: "Sales ₹3,20,000; COGS ₹2,40,000; Fixed Assets ₹40,000; Closing Stock ₹31,000; Debtors ₹80,000; Creditors ₹40,333; Cash (bal.) ₹14,333. <strong>Total: ₹1,70,333</strong>." },
+        { q: "Q8(a)(i)", part: "B", marks: 8, repeated: false, title: "Process X Account (Normal Loss & Abnormal Gain)", body: "Normal output 540 units @ ₹31.667/unit. Actual output 570 units → <strong>Abnormal Effectiveness (Gain) = 30 units = ₹950</strong> (Net gain to Costing P&L ₹500)." },
+        { q: "Q8(a)(ii)", part: "B", marks: 8, repeated: true, title: "Barbie Toys — BEP, Profit ₹30,000 & New Price", body: "SP ₹70, VC ₹20, Contribution ₹50, P/V 71.4%, FC ₹50,000.<br>1. <strong>BEP:</strong> <strong>1,000 toys</strong> (₹70,000)<br>2. <strong>Profit ₹30,000:</strong> <strong>1,600 toys</strong><br>3. <strong>New Selling Price (2,600 capacity):</strong> <strong>₹65/toy</strong>." },
+        { q: "Q8(b)", part: "B", marks: 16, repeated: true, title: "Sujith Industries Ltd — Cost Sheet", body: "<strong>Prime Cost: ₹6,90,000</strong> · <strong>Works Cost: ₹7,59,000</strong> · COP ₹8,59,000 · COGS ₹9,45,000 · <strong>Cost of Sales: ₹11,25,000</strong> · <strong>Profit: ₹75,000</strong> (Sales ₹12,00,000)." },
+        { q: "Q9(a)(i)", part: "B", marks: 8, repeated: true, title: "Flexible Budget for 5,000 & 6,000 units", body: "• <strong>5,000 units:</strong> VC ₹6,86,500 + FC ₹1,77,000 = <strong>₹8,63,500 (₹172.70/unit)</strong><br>• <strong>6,000 units:</strong> VC ₹8,23,800 + FC ₹1,77,000 = <strong>₹10,00,800 (₹166.80/unit)</strong>." },
+        { q: "Q9(a)(ii)", part: "B", marks: 8, repeated: true, title: "Stephen Engineering — Material Price, Usage & Mix", body: "• <strong>Price Variance:</strong> ₹2 (A)<br>• <strong>Usage Variance:</strong> NIL<br>• <strong>Mix Variance:</strong> ₹4 (A) (Yield ₹4 F offsets mix)." },
+        { q: "Q9(b)", part: "B", marks: 16, repeated: false, title: "Cash Budget Oct–Dec 2023", body: "Opening ₹12,500.<br>• <strong>Oct:</strong> Receipts ₹28,400 − Payments ₹35,500 = <strong>Closing ₹5,400</strong><br>• <strong>Nov:</strong> Plant ₹40,000 → <strong>Closing ₹(27,100)</strong><br>• <strong>Dec:</strong> <strong>Closing ₹(26,350)</strong> (Needs short-term OD)." },
+        { q: "Q10(a)(i)", part: "B", marks: 8, repeated: true, title: "Prowess database for MBA student projects", body: "10–20 years of financial data, export to Excel, ratio/trend/peer analysis for FMCG, auto, or Titan vs Tanishq studies." },
+        { q: "Q10(a)(ii)", part: "B", marks: 8, repeated: true, title: "Blockchain technology in financial services", body: "Decentralised, immutable ledger. Cross-border payments (Ripple), smart contracts, shared KYC, trade finance, CBDC (e₹)." },
+        { q: "Q10(b)(i)", part: "B", marks: 8, repeated: true, title: "Cloud computing in banks & finance", body: "Pay-as-you-use IaaS/PaaS/SaaS, scalability, UPI-scale apps, AI credit scoring, disaster recovery. Risks: DPDP Act, RBI localisation, lock-in." },
+        { q: "Q10(b)(ii)", part: "B", marks: 8, repeated: false, title: "Microsoft Excel in corporate houses", body: "XLOOKUP, SUMIFS, NPV, IRR, Pivot tables, Solver, Goal Seek, VBA/Macros, Power Query & Copilot integration." }
+      ]
+    };
+
+    /* ================= RENDERING ================= */
+    function renderOverview() {
+      const rtGrid = document.getElementById('repeatedTopicsGrid');
+      rtGrid.innerHTML = repeatedTopics.map((t, i) => `
+        <div class="searchable-card apple-card p-5 flex flex-col justify-between gap-3">
+          <div class="flex items-start justify-between gap-2">
+            <span class="text-xs font-bold text-[#86868B] tabular-nums">0${i + 1}</span>
+            <span class="px-2.5 py-0.5 rounded-full bg-[#34C759]/15 text-[#1D8338] dark:text-[#34C759] text-[10px] font-bold uppercase tracking-wide">${t.tag}</span>
+          </div>
+          <div>
+            <h3 class="text-sm font-bold leading-snug">${t.title}</h3>
+            <p class="text-xs text-[#86868B] mt-1.5 font-medium">${t.years}</p>
+          </div>
+        </div>
+      `).join('');
+
+      const fGrid = document.getElementById('formulasGrid');
+      fGrid.innerHTML = formulas.map(f => `
+        <div class="searchable-card apple-card p-5 space-y-2 border-l-4 border-l-[#0071E3]">
+          <div class="text-xs font-bold uppercase tracking-wider text-[#0071E3]">${f.name}</div>
+          <div class="text-sm font-semibold leading-relaxed">${f.formula}</div>
+        </div>
+      `).join('');
+    }
+
+    function renderGAAP() {
+      const gGrid = document.getElementById('gaapGrid');
+      gGrid.innerHTML = gaapList.map(g => `
+        <div class="searchable-card apple-card p-5 space-y-2">
+          <div class="text-sm font-bold text-[#0071E3]">${g.name}</div>
+          <p class="text-xs leading-relaxed">${g.meaning}</p>
+          <p class="text-[11px] text-[#86868B] bg-black/[0.03] dark:bg-white/[0.05] px-2.5 py-1.5 rounded-lg"><strong>Ex:</strong> ${g.ex}</p>
+        </div>
+      `).join('');
+    }
+
+    function renderPaper(year, containerId) {
+      const el = document.getElementById(containerId);
+      el.innerHTML = papers[year].map((item, idx) => `
+        <div class="searchable-card accordion-item apple-card overflow-hidden ${idx < 2 ? 'open' : ''}">
+          <button onclick="this.parentElement.classList.toggle('open')" class="w-full text-left p-4 sm:p-5 flex items-center justify-between gap-3 hover:bg-black/[0.02] dark:hover:bg-white/[0.02] transition">
+            <div class="flex flex-wrap items-center gap-2 sm:gap-3">
+              <span class="px-2.5 py-1 rounded-lg bg-[#0071E3]/10 text-[#0071E3] text-xs font-bold tabular-nums">${year} ${item.q}</span>
+              <span class="px-2 py-0.5 rounded-md bg-black/5 dark:bg-white/10 text-[11px] font-semibold">Part ${item.part} · [${item.marks}]</span>
+              ${item.repeated ? `<span class="px-2.5 py-0.5 rounded-full bg-[#34C759]/15 text-[#1D8338] dark:text-[#34C759] text-[10px] font-bold uppercase tracking-wide">Repeated</span>` : ''}
+              <span class="text-sm font-semibold">${item.title}</span>
+            </div>
+            <svg class="chevron w-4 h-4 text-[#86868B] shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+            </svg>
+          </button>
+          <div class="accordion-content">
+            <div class="accordion-inner">
+              <div class="px-5 pb-5 pt-1 text-sm text-[#3A3A3C] dark:text-[#D1D1D6] leading-relaxed border-t border-black/5 dark:border-white/5">
+                ${item.body}
+              </div>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function expandAll(containerId, open) {
+      document.querySelectorAll(`#${containerId} .accordion-item`).forEach(item => {
+        if (open) item.classList.add('open');
+        else item.classList.remove('open');
+      });
+    }
+
+    /* ================= TABS ================= */
+    function switchTab(tabId) {
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+      document.getElementById(`tab-${tabId}`).classList.remove('hidden');
+
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        if (btn.dataset.tab === tabId) {
+          btn.classList.add('active');
+          btn.classList.remove('text-[#86868B]');
+        } else {
+          btn.classList.remove('active');
+          btn.classList.add('text-[#86868B]');
+        }
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    /* ================= DARK MODE ================= */
+    function toggleDarkMode() {
+      document.documentElement.classList.toggle('dark');
+      updateBEPChart();
+    }
+
+    /* ================= SEARCH ================= */
+    const searchInput = document.getElementById('globalSearch');
+    const clearBtn = document.getElementById('clearSearch');
+    searchInput.addEventListener('input', (e) => {
+      const q = e.target.value.trim().toLowerCase();
+      clearBtn.classList.toggle('hidden', q.length === 0);
+      document.querySelectorAll('.searchable-card').forEach(card => {
+        const match = card.textContent.toLowerCase().includes(q);
+        card.style.display = match ? '' : 'none';
+        if (q && match && card.classList.contains('accordion-item')) {
+          card.classList.add('open');
+        }
+      });
+    });
+
+    function clearSearchInput() {
+      searchInput.value = '';
+      clearBtn.classList.add('hidden');
+      document.querySelectorAll('.searchable-card').forEach(c => c.style.display = '');
+    }
+
+    /* ================= ACCOUNTING EQUATION ================= */
+    const eqSteps = [
+      { a: "₹1,20,000", ad: "Cash: ₹1,20,000", l: "₹0", ld: "Creditors: ₹0", c: "₹1,20,000", cd: "Owner Equity", n: "Transaction (a): Started business with cash ₹1,20,000 → Cash (+₹1,20,000) and Capital (+₹1,20,000)." },
+      { a: "₹1,55,000", ad: "Cash ₹1,20,000 + Stock ₹35,000", l: "₹35,000", ld: "Creditors (Ravi): ₹35,000", c: "₹1,20,000", cd: "Owner Equity", n: "Transaction (e): Bought goods on credit from Ravi ₹35,000 → Stock (+₹35,000) and Creditors (+₹35,000)." },
+      { a: "₹1,59,000", ad: "Cash ₹1,34,000 + Stock ₹25,000", l: "₹35,000", ld: "Creditors (Ravi): ₹35,000", c: "₹1,24,000", cd: "Capital + Profit ₹4,000", n: "Transaction (g): Cash sale ₹14,000 (cost ₹10,000) → Cash (+₹14,000), Stock (−₹10,000), Capital (+₹4,000 profit)." },
+      { a: "₹1,52,000", ad: "Cash ₹1,27,000 + Stock ₹25,000", l: "₹35,000", ld: "Creditors (Ravi): ₹35,000", c: "₹1,17,000", cd: "After Drawings ₹7,000", n: "Transaction (f): Household expenses (drawings) ₹7,000 → Cash (−₹7,000) and Capital (−₹7,000)." }
+    ];
+
+    function setEqStep(idx) {
+      const s = eqSteps[idx];
+      document.getElementById('eqAssets').textContent = s.a;
+      document.getElementById('eqAssetsDesc').textContent = s.ad;
+      document.getElementById('eqLiab').textContent = s.l;
+      document.getElementById('eqLiabDesc').textContent = s.ld;
+      document.getElementById('eqCap').textContent = s.c;
+      document.getElementById('eqCapDesc').textContent = s.cd;
+      document.getElementById('eqNote').textContent = s.n;
+
+      document.querySelectorAll('.eq-btn').forEach((b, i) => {
+        if (i === idx) {
+          b.className = "eq-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-[#0071E3] text-white transition";
+        } else {
+          b.className = "eq-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-black/5 dark:bg-white/10 transition";
+        }
+      });
+    }
+
+    /* ================= INTERACTIVE BREAK-EVEN CHART ================= */
+    function updateBEPChart() {
+      const sp = Number(document.getElementById('spSlider').value);
+      let vc = Number(document.getElementById('vcSlider').value);
+      const fc = Number(document.getElementById('fcSlider').value);
+
+      if (vc >= sp) { vc = sp - 1; document.getElementById('vcSlider').value = vc; }
+
+      document.getElementById('spVal').textContent = `₹${sp}`;
+      document.getElementById('vcVal').textContent = `₹${vc}`;
+      document.getElementById('fcVal').textContent = `₹${fc.toLocaleString('en-IN')}`;
+
+      const contrib = sp - vc;
+      const pvRatio = (contrib / sp) * 100;
+      const bepUnits = fc / contrib;
+      const bepSales = bepUnits * sp;
+
+      document.getElementById('bepUnitsDisplay').textContent = Math.round(bepUnits).toLocaleString('en-IN');
+      document.getElementById('bepSalesDisplay').textContent = `₹${Math.round(bepSales).toLocaleString('en-IN')}`;
+      document.getElementById('pvRatioDisplay').textContent = `${pvRatio.toFixed(1)}%`;
+
+      const svg = document.getElementById('bepSvg');
+      const isDark = document.documentElement.classList.contains('dark');
+      const axisCol = isDark ? '#52525B' : '#C7C7CC';
+      const textCol = isDark ? '#A1A1AA' : '#6E6E73';
+
+      const padL = 55, padR = 25, padT = 25, padB = 40;
+      const W = 560 - padL - padR;
+      const H = 300 - padT - padB;
+
+      const maxUnits = Math.max(2000, Math.ceil(bepUnits * 2 / 500) * 500);
+      const maxRev = Math.max(maxUnits * sp, fc + maxUnits * vc);
+
+      const x = u => padL + (u / maxUnits) * W;
+      const y = r => padT + H - (r / maxRev) * H;
+
+      const bepX = x(bepUnits);
+      const bepY = y(bepSales);
+
+      svg.innerHTML = `
+        <!-- Axes -->
+        <line x1="${padL}" y1="${padT + H}" x2="${padL + W}" y2="${padT + H}" stroke="${axisCol}" stroke-width="1.5"/>
+        <line x1="${padL}" y1="${padT}" x2="${padL}" y2="${padT + H}" stroke="${axisCol}" stroke-width="1.5"/>
+
+        <!-- Profit Shaded Area -->
+        <polygon points="${bepX},${bepY} ${x(maxUnits)},${y(maxUnits * sp)} ${x(maxUnits)},${y(fc + maxUnits * vc)}" fill="#34C759" fill-opacity="0.16"/>
+        <!-- Loss Shaded Area -->
+        <polygon points="${padL},${y(fc)} ${bepX},${bepY} ${padL},${padT + H}" fill="#FF3B30" fill-opacity="0.10"/>
+
+        <!-- Fixed Cost Line -->
+        <line x1="${padL}" y1="${y(fc)}" x2="${x(maxUnits)}" y2="${y(fc)}" stroke="#FF3B30" stroke-width="2" stroke-dasharray="6,4"/>
+        <text x="${padL + 6}" y="${y(fc) - 6}" font-size="10" font-weight="600" fill="#FF3B30">Fixed Cost</text>
+
+        <!-- Total Cost Line -->
+        <line x1="${padL}" y1="${y(fc)}" x2="${x(maxUnits)}" y2="${y(fc + maxUnits * vc)}" stroke="#FF9500" stroke-width="2.5"/>
+
+        <!-- Total Sales Line -->
+        <line x1="${padL}" y1="${y(0)}" x2="${x(maxUnits)}" y2="${y(maxUnits * sp)}" stroke="#0071E3" stroke-width="2.5"/>
+
+        <!-- BEP Dashed Drop Lines -->
+        <line x1="${bepX}" y1="${bepY}" x2="${bepX}" y2="${padT + H}" stroke="${axisCol}" stroke-width="1.2" stroke-dasharray="4,4"/>
+        <line x1="${padL}" y1="${bepY}" x2="${bepX}" y2="${bepY}" stroke="${axisCol}" stroke-width="1.2" stroke-dasharray="4,4"/>
+
+        <!-- BEP Marker -->
+        <circle cx="${bepX}" cy="${bepY}" r="6" fill="#34C759" stroke="#FFFFFF" stroke-width="2"/>
+        <text x="${bepX}" y="${bepY - 12}" text-anchor="middle" font-size="11" font-weight="700" fill="#1D8338">BEP</text>
+
+        <!-- Labels -->
+        <text x="${x(maxUnits) - 4}" y="${y(maxUnits * sp) + 14}" text-anchor="end" font-size="10" font-weight="700" fill="#0071E3">Total Sales</text>
+        <text x="${x(maxUnits) - 4}" y="${y(fc + maxUnits * vc) - 6}" text-anchor="end" font-size="10" font-weight="700" fill="#C97000">Total Cost</text>
+        <text x="${padL + W / 2}" y="290" text-anchor="middle" font-size="11" font-weight="600" fill="${textCol}">Units Produced &amp; Sold (0 to ${maxUnits.toLocaleString('en-IN')})</text>
+        <text x="${padL - 8}" y="${bepY + 4}" text-anchor="end" font-size="9" fill="${textCol}">₹${Math.round(bepSales / 1000)}k</text>
+        <text x="${bepX}" y="${padT + H + 14}" text-anchor="middle" font-size="9" fill="${textCol}">${Math.round(bepUnits)}</text>
+      `;
+    }
+
+    /* ================= INIT ================= */
+    window.onload = function () {
+      renderOverview();
+      renderGAAP();
+      renderPaper("2023", "list-2023");
+      renderPaper("2024", "list-2024");
+      renderPaper("2025", "list-2025");
+      updateBEPChart();
+    };
+  </script>
+</body>
+</html>
